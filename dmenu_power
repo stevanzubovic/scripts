@@ -1,0 +1,19 @@
+#!/bin/bash
+
+option=$(echo -e "Shutdown\nReboot\nSuspend" | rofi -dmenu -i -p "Power options")
+
+case "$option" in
+	Shutdown)
+		systemctl poweroff
+		;;
+	Reboot)
+		systemctl reboot
+		;;
+	Suspend)
+		echo "hiiii"
+		#systemctl suspend
+		;;
+	*)
+		echo "Invalid option"
+		;;
+esac
